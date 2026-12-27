@@ -1,0 +1,80 @@
+ <h2>{{ studentToEdit ? 'Edit Student' : 'Add New Student' }}</h2>
+
+<form #studentForm="ngForm" (ngSubmit)="addStudent(studentForm)"> 
+
+  <label>Full Name</label>
+  <input
+    type="text"
+    name="fullName"
+    [(ngModel)]="student.fullName"
+    required
+    minlength="2"
+  >
+
+  @if (studentForm.controls['fullName']?.invalid &&
+     studentForm.controls['fullName']?.touched) {
+  <small class="error">
+    Full name is required (minimum 2 characters).
+  </small>
+}
+
+  <label>Email</label>
+   <input
+  type="email"
+  name="email"
+  [(ngModel)]="student.email"
+  required
+  email
+  pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+>
+
+@if (studentForm.controls['email']?.invalid &&
+     studentForm.controls['email']?.touched) {
+  <small class="error">
+    Please enter a valid email address.
+  </small>
+}
+
+  <label>Course</label>
+
+<input
+  type="text"
+  name="course"
+  [(ngModel)]="student.course"
+  required
+  pattern="^[A-Za-z][A-Za-z .&+-]*$"
+>
+
+@if (studentForm.controls['course']?.invalid &&
+     studentForm.controls['course']?.touched) {
+  <small class="error">
+    Please enter a valid course name (must start with a letter).
+  </small>
+}
+
+  <label>Age</label>
+  <input
+    type="number"
+    name="age"
+    [(ngModel)]="student.age"
+    required
+    min="1"
+    max="100"
+  >
+@if (studentForm.controls['age']?.invalid &&
+     studentForm.controls['age']?.touched) {
+  <small class="error">
+    Age must be between 1 and 100.
+  </small>
+}
+  <button type="submit" [disabled]="studentForm.invalid">
+  {{ studentToEdit ? 'Update Student' : 'Add Student' }}
+</button>
+
+@if (studentToEdit) {
+  <button type="button" (click)="cancelEdit(studentForm)">
+  Cancel
+</button>
+}
+
+</form>

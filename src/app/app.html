@@ -1,0 +1,29 @@
+ <h1>Student Management System</h1>
+
+<div class="dashboard">
+  <div class="card">
+    <h3>Total Students</h3>
+    <p>{{ totalStudents }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Total Courses</h3>
+    <p>{{ totalCourses }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Average Age</h3>
+    <p>{{ averageAge }}</p>
+  </div>
+</div>
+
+ <app-student-form
+  [studentToEdit]="selectedStudent"
+  (studentAdded)="clearSelection()">
+</app-student-form>
+
+<hr>
+
+ <app-student-list
+  (editRequested)="startEdit($event)">
+</app-student-list>
