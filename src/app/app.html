@@ -25,5 +25,7 @@
 <hr>
 
  <app-student-list
-  (editRequested)="startEdit($event)">
+  [studentData]="students"
+  (editRequested)="startEdit($event)"
+  (studentsChanged)="loadStudents()">
 </app-student-list>

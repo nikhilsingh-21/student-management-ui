@@ -39,35 +39,46 @@ export class StudentForm implements OnChanges {
     }
   }
 
-  addStudent(form: NgForm): void {
+addStudent(form: NgForm): void {
 
-    if (
-      !this.student.fullName.trim() ||
-      !this.student.email.trim() ||
-      !this.student.course.trim() ||
-      !this.student.age ||
-      this.student.age < 1
-    ) {
-      return;
-    }
-
-    if (this.studentToEdit) {
-
-      this.studentService.updateStudent(this.student);
-      this.studentAdded.emit();
-
-    } else {
-
-      const newStudent: Student = {
-        ...this.student,
-        id: Date.now()
-      };
-
-      this.studentService.addStudent(newStudent);
-    }
-
-    this.resetForm(form);
+  if (
+    !this.student.fullName.trim() ||
+    !this.student.email.trim() ||
+    !this.student.course.trim() ||
+    !this.student.age ||
+    this.student.age < 1
+  ) {
+    return;
   }
+
+  if (this.studentToEdit) {
+
+    this.studentService.updateStudent(this.student).subscribe({
+      next: () => {
+        this.studentAdded.emit();
+        this.resetForm(form);
+      },
+      error: (error) => {
+        console.error('Error updating student:', error);
+      }
+    });
+
+  } else {
+
+    const { id, ...newStudent } = this.student;
+
+    this.studentService.addStudent(newStudent).subscribe({
+      next: () => {
+        this.studentAdded.emit();
+        this.resetForm(form);
+      },
+      error: (error) => {
+        console.error('Error adding student:', error);
+      }
+    });
+  }
+}
+
 
   resetForm(form: NgForm): void {
     this.student = {
